@@ -3,29 +3,12 @@
 Autor y propietario: **CarlosPB**. Esta identificación es permanente: no eliminar
 (`BuildConfig.AUTHOR`, Ajustes → Acerca de, este archivo y el README).
 
-## Identidad del proyecto (usar ÚNICAMENTE estos datos)
+## Identidad del proyecto
 
-| Ámbito | Valor |
-|---|---|
-| Autor | CarlosPB |
-| Git (local del repo) | `user.name = CarlossPB`, `user.email = cpmbps4@gmail.com` |
-| Remoto | `https://carloospb@github.com/carloospb/ModoGuardia.git` (rama `main`) |
-| Credenciales git | Git Credential Manager con `usehttppath` (igual que KeyFix, NowOrNever y carlospb.es) |
-| Vercel | Proyecto `carlospb-es` (`prj_gNoUmbfFRjpdrAsoJKKhD6KcxoCE`), team `team_qYTM2z7J5HwTQ2UNVbqTLPjk`, vinculado en `../docker-carlospb.es/.vercel` |
-| Web / descarga | `https://www.carlospb.es/ModoGuardia.apk` (cuando se publique) |
-| applicationId | `es.carlospb.modoguardia` |
-
-Reglas de identidad:
-
-* **No** usar la identidad git global de esta máquina (`instalacionesc10` / camarero10): el repo
-  tiene configuración local propia.
-* **No** usar `gh` para crear repos ni PRs: la sesión de `gh` es de `instalacionesc10`.
-* **No** usar el conector MCP de Vercel de Claude: está autenticado en otra cuenta
-  (`aragoneses6000-del's projects`), no en la de CarlosPB.
-* Publicar en Vercel se hace desde `../docker-carlospb.es` (repo `carloospb/carlospb.es`), igual
-  que NowOrNever y BT-LINKER: copiar la APK a `carlospb.es/public/`, añadir
-  `modoguardia-version.json` y las cabeceras en `vercel.json`, commit y push. **Siempre pedir
-  confirmación antes de publicar o hacer push.**
+Autor y propietario: **CarlosPB**. El repositorio público pertenece a `carloospb`.
+La configuración local de Git, las credenciales de despliegue y los identificadores del proveedor
+se mantienen fuera del repositorio. Antes de publicar una APK o enviar cambios, pedir confirmación.
+El identificador Android es `es.carlospb.modoguardia`.
 
 ## Qué es
 
@@ -54,12 +37,11 @@ Prioridad: **FIABILIDAD > SIMPLICIDAD > DISEÑO**.
 Kotlin 2.0.21 · AGP 8.7.3 · Gradle 8.9 · JDK 17 · compileSdk/targetSdk 35 · minSdk 29
 (Android 10) · Compose + Material 3 · DataStore · Room (historial) · KSP.
 
-SDK local: `C:/Users/PC/android-sdk` (en `local.properties`, no versionado).
+El SDK se configura localmente en `local.properties`, no versionado.
 
 Pruebas: JUnit en la JVM para `domain/` y la persistencia, y Robolectric para la interfaz
 (`UiTourTest` abre todas las pantallas con la app real). Con la variable de entorno
-`MG_SCREENSHOTS_DIR=<carpeta>` ese recorrido guarda una captura PNG de cada pantalla. Este equipo no
-tiene virtualización activada en la BIOS: no hay emulador.
+`MG_SCREENSHOTS_DIR=<carpeta>` ese recorrido guarda una captura PNG de cada pantalla. Las pruebas manuales en un dispositivo real siguen siendo necesarias.
 
 ## Firma
 

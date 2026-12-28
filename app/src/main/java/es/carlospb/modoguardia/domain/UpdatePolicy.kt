@@ -1,5 +1,8 @@
 package es.carlospb.modoguardia.domain
 
+import java.net.URI
+import java.util.Locale
+
 /**
  * Reglas del actualizador, sin Android: qué cuenta como versión nueva y de dónde se acepta
  * descargar. La red y la instalación viven en `update/`.
@@ -23,10 +26,17 @@ object UpdatePolicy {
      */
     fun isTrustedApkUrl(url: String?): Boolean {
         if (url.isNullOrBlank()) return false
-        val m = Regex("""^https://([^/:?#]+)(/[^?#]*)?(\?[^#]*)?$""").matchEntire(url.trim()) ?: return false
-        val host = m.groupValues[1].lowercase()
-        val path = m.groupValues[2]
-        return host in TRUSTED_HOSTS && path.endsWith(".apk", ignoreCase = true)
+        val uri = runCatching { URI(url.trim()) }.getOrNull() ?: return false
+        val host = uri.host?.lowercase(Locale.ROOT) ?: return false
+        return uri.scheme == "https" && host in TRUSTED_HOSTS &&
+            uri.rawUserInfo == null && uri.port == -1 && uri.rawFragment == null &&
+            uri.rawPath?.endsWith(".apk", ignoreCase = true) == true
+    }
+
+    /** Keep filenames independent of untrusted manifest labels. */
+    fun apkFileName(versionCode: Int): String {
+        require(versionCode > 0) { "Invalid version code" }
+        return "ModoGuardia-$versionCode.apk"
     }
 
     fun apkUrlOrFallback(url: String?): String = if (isTrustedApkUrl(url)) url!!.trim() else FALLBACK_APK_URL

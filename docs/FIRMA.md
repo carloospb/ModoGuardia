@@ -5,7 +5,7 @@
 | Versiones | Clave |
 |---|---|
 | 1.0.0 – 1.3.0 | Clave debug de este PC (`CN=Android Debug`, SHA-256 `d6b8277a…5738bc7`) |
-| 1.3.1 en adelante | Clave propia `CN=CarlosPB, O=CarlosPB, L=Madrid, C=ES` (SHA-256 `e29c15f9…f0ff6ff1`) |
+| 1.3.1 en adelante | Clave propia `CN=CarlosPB` |
 
 El cambio se hizo con **rotación de clave** (APK Signature Scheme v3, Android 9+): cada APK desde la
 1.3.1 lleva una prueba, firmada por la clave antigua, de que la nueva la sustituye. Android instala
@@ -16,7 +16,7 @@ Motivo: Google Play Protect desconfía de las apps firmadas con un certificado d
 
 ## Dónde está la clave
 
-Fuera del repositorio, en `C:\Users\PC\.modoguardia\`:
+Fuera del repositorio, en `~/.modoguardia/`:
 
 | Archivo | Qué es |
 |---|---|
