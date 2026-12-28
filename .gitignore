@@ -24,3 +24,16 @@ keystore.properties
 *.log
 *.tmp
 node_modules/
+
+# Secretos y configuracion personal
+.env
+.env.*
+!.env.example
+.vercel/
+signing.properties
+*.p12
+*.pfx
+*.pem
+*.key
+*.apk
+*.aab

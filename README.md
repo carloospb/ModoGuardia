@@ -1,5 +1,7 @@
 # MODO GUARDIA
 
+[English documentation](README.en.md) · [Contributing](CONTRIBUTING.md) · [Security](SECURITY.md)
+
 **© 2026 CarlosPB · Modo Guardia**
 
 App **Android** para personas de guardia: activas **Modo Guardia**, te duermes, y si llega un aviso

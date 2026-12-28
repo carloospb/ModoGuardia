@@ -45,6 +45,7 @@ object Updater {
                 // Sin esto una caché intermedia puede devolver el manifiesto viejo.
                 setRequestProperty("Cache-Control", "no-cache")
                 useCaches = false
+                instanceFollowRedirects = false
             }
             if (conn.responseCode != HttpURLConnection.HTTP_OK) return UpdateCheck.Failed("El servidor respondió ${conn.responseCode}")
             val json = JSONObject(conn.inputStream.bufferedReader().use { it.readText() })
@@ -73,7 +74,8 @@ object Updater {
      * @return el archivo, o null si falló.
      */
     fun download(context: Context, version: PublishedVersion, onProgress: (Int) -> Unit): File? {
-        val target = File(folder(context), "ModoGuardia-${version.versionName}.apk")
+        if (version.versionCode <= 0 || !UpdatePolicy.isTrustedApkUrl(version.apkUrl)) return null
+        val target = File(folder(context), UpdatePolicy.apkFileName(version.versionCode))
         // A un temporal y se renombra al final: nunca queda una APK a medias con nombre de buena.
         val temp = File(folder(context), "descarga.tmp")
         var conn: HttpURLConnection? = null
@@ -82,6 +84,7 @@ object Updater {
                 connectTimeout = 15_000
                 readTimeout = 30_000
                 useCaches = false
+                instanceFollowRedirects = false
             }
             if (conn.responseCode != HttpURLConnection.HTTP_OK) {
                 Log.w(TAG, "Descarga: el servidor respondió ${conn.responseCode}")

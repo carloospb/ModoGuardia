@@ -23,7 +23,7 @@ elegida (nombre, «Apellido, Nombre» y número), así que no hace falta `READ_C
 ve la agenda.
 
 **No se piden**: `READ_CONTACTS`, `QUERY_ALL_PACKAGES` (se usa `<queries>` del lanzador),
-`READ_CALL_LOG`, `ANSWER_PHONE_CALLS`, `ACCESS_NOTIFICATION_POLICY`, `SCHEDULE_EXACT_ALARM`,
+`ANSWER_PHONE_CALLS`, `ACCESS_NOTIFICATION_POLICY`, `SCHEDULE_EXACT_ALARM`,
 `SYSTEM_ALERT_WINDOW` ni servicios de accesibilidad.
 
 ## Google Play
@@ -31,5 +31,4 @@ ve la agenda.
 Antes de publicar en Play habrá que: declarar el uso de `specialUse` y `USE_FULL_SCREEN_INTENT`
 en la Play Console, justificar `REQUEST_IGNORE_BATTERY_OPTIMIZATIONS`, quitar `READ_CALL_LOG`
 (Play solo lo permite a apps de teléfono; los números a mano seguirían funcionando por el aviso del
-marcador) y firmar con un keystore
-propio (hoy la release se firma con la clave debug de la máquina, como el resto de apps de CarlosPB).
+marcador) y comprobar el proceso de firma de publicación descrito en [FIRMA.md](FIRMA.md).

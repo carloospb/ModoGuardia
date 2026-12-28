@@ -41,4 +41,21 @@ class UpdatePolicyTest {
             UpdatePolicy.apkUrlOrFallback("https://www.carlospb.es/ModoGuardia-1.1.0.apk"),
         )
     }
+    @Test
+    fun `fragments ports user info and malformed urls are rejected`() {
+        assertFalse(UpdatePolicy.isTrustedApkUrl("https://www.carlospb.es:443/ModoGuardia.apk"))
+        assertFalse(UpdatePolicy.isTrustedApkUrl("https://user@www.carlospb.es/ModoGuardia.apk"))
+        assertFalse(UpdatePolicy.isTrustedApkUrl("https://www.carlospb.es/ModoGuardia.apk#x"))
+        assertFalse(UpdatePolicy.isTrustedApkUrl("https://www.carlospb.es/invalid path.apk"))
+    }
+
+    @Test
+    fun `download filename is determined by numeric version code`() {
+        assertEquals("ModoGuardia-7.apk", UpdatePolicy.apkFileName(7))
+    }
+
+    @Test(expected = IllegalArgumentException::class)
+    fun `invalid version codes cannot form filenames`() {
+        UpdatePolicy.apkFileName(0)
+    }
 }
